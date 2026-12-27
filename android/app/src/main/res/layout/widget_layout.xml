@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="10dp"
+    android:padding="8dp"
     android:background="@drawable/widget_background"
     android:clipToOutline="true">
 
@@ -12,17 +12,19 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:textSize="22sp"
+        android:textSize="18sp"
         android:textStyle="bold"
         android:textColor="#8b1a1a"
+        android:maxLines="1"
         android:text="862 г." />
 
     <TextView
         android:id="@+id/widget_event"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:gravity="center"
-        android:textSize="12sp"
+        android:textSize="11sp"
         android:textColor="#2c2416"
         android:maxLines="2"
         android:ellipsize="end"
@@ -32,47 +34,29 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="6dp"
         android:gravity="center">
-
-        <Button
-            android:id="@+id/widget_prev"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:padding="0dp"
-            android:text="‹"
-            android:textSize="16sp"
-            android:background="#f5f0e8"
-            android:textColor="#2c2416" />
 
         <Button
             android:id="@+id/widget_known"
             android:layout_width="0dp"
-            android:layout_height="36dp"
+            android:layout_height="32dp"
             android:layout_weight="1"
-            android:layout_marginHorizontal="4dp"
+            android:layout_marginEnd="4dp"
+            android:padding="0dp"
             android:text="✓"
+            android:textSize="14sp"
             android:textColor="#ffffff"
             android:background="#2e7d32" />
 
         <Button
             android:id="@+id/widget_unknown"
             android:layout_width="0dp"
-            android:layout_height="36dp"
+            android:layout_height="32dp"
             android:layout_weight="1"
-            android:layout_marginHorizontal="4dp"
+            android:padding="0dp"
             android:text="✗"
+            android:textSize="14sp"
             android:textColor="#ffffff"
             android:background="#c62828" />
-
-        <Button
-            android:id="@+id/widget_next"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:padding="0dp"
-            android:text="›"
-            android:textSize="16sp"
-            android:background="#f5f0e8"
-            android:textColor="#2c2416" />
     </LinearLayout>
 </LinearLayout>

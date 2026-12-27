@@ -61,7 +61,7 @@ export default function CultureScreen({ state, setState, showToast }) {
             <View style={styles.imageBox}>
               {item.img && !imgError ? (
                 <Image
-                  source={{ uri: item.img }}
+                  source={item.img}
                   style={styles.image}
                   onError={() => setImgError(true)}
                   resizeMode="cover"

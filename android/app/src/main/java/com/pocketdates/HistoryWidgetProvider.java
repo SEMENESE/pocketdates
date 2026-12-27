@@ -152,8 +152,6 @@ public class HistoryWidgetProvider extends AppWidgetProvider {
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_layout);
         views.setTextViewText(R.id.widget_year, dates.get(idx)[0]);
         views.setTextViewText(R.id.widget_event, dates.get(idx)[1]);
-        views.setOnClickPendingIntent(R.id.widget_prev, makeIntent(context, ACTION_PREV, 1));
-        views.setOnClickPendingIntent(R.id.widget_next, makeIntent(context, ACTION_NEXT, 2));
         views.setOnClickPendingIntent(R.id.widget_known, makeIntent(context, ACTION_KNOWN, 3));
         views.setOnClickPendingIntent(R.id.widget_unknown, makeIntent(context, ACTION_UNKNOWN, 4));
 
