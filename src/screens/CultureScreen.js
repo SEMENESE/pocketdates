@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet, Image, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CULTURE } from '../data/culture';
@@ -10,6 +10,7 @@ import AnswerButtons from '../components/AnswerButtons';
 
 export default function CultureScreen({ state, setState, showToast }) {
   const [current, setCurrent] = useState(-1);
+  const showNextRef = useRef(null);
   const [imgError, setImgError] = useState(false);
 
   const pool = () => {
@@ -33,6 +34,7 @@ export default function CultureScreen({ state, setState, showToast }) {
     newSeen.add(idx);
     setState({ ...state, culture: { ...state.culture, seen: newSeen } });
   };
+  showNextRef.current = showNext;
 
   useEffect(() => { showNext(); }, [state.culture.filter]);
 
@@ -43,7 +45,7 @@ export default function CultureScreen({ state, setState, showToast }) {
     const { before, after } = applyAnswer(w, k, current, isKnown);
     setState({ ...state, culture: { ...state.culture, weights: w, known: k } });
     showToast(`${isKnown ? '✓' : '✗'} вес ${Math.round(before)} → ${Math.round(after)}`);
-    setTimeout(showNext, 300);
+    setTimeout(() => showNextRef.current(), 300);
   };
 
   const item = current >= 0 ? CULTURE[current] : null;

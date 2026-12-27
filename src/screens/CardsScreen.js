@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { DATES } from '../data/dates';
@@ -9,6 +9,7 @@ import FilterChips from '../components/FilterChips';
 import AnswerButtons from '../components/AnswerButtons';
 export default function CardsScreen({ state, setState, showToast }) {
   const [current, setCurrent] = useState(-1);
+  const showNextRef = useRef(null);
 
   const pool = () => {
     const p = PERIODS.find(x => x.id === state.dates.filter) || PERIODS[0];
@@ -30,6 +31,7 @@ export default function CardsScreen({ state, setState, showToast }) {
     newSeen.add(idx);
     setState({ ...state, dates: { ...state.dates, seen: newSeen } });
   };
+  showNextRef.current = showNext;
 
   useEffect(() => { showNext(); }, [state.dates.filter]);
 
@@ -40,7 +42,7 @@ export default function CardsScreen({ state, setState, showToast }) {
     const { before, after } = applyAnswer(w, k, current, isKnown);
     setState({ ...state, dates: { ...state.dates, weights: w, known: k } });
     showToast(`${isKnown ? '✓' : '✗'} вес ${Math.round(before)} → ${Math.round(after)}`);
-    setTimeout(showNext, 300);
+    setTimeout(() => showNextRef.current(), 300);
   };
 
   const requestWidget = async () => {

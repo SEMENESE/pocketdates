@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { TERMS } from '../data/terms';
@@ -10,6 +10,7 @@ import AnswerButtons from '../components/AnswerButtons';
 
 export default function TermsScreen({ state, setState, showToast }) {
   const [current, setCurrent] = useState(-1);
+  const showNextRef = useRef(null);
 
   const pool = () => {
     const p = PERIODS.find(x => x.id === state.terms.filter) || PERIODS[0];
@@ -31,6 +32,7 @@ export default function TermsScreen({ state, setState, showToast }) {
     newSeen.add(idx);
     setState({ ...state, terms: { ...state.terms, seen: newSeen } });
   };
+  showNextRef.current = showNext;
 
   useEffect(() => { showNext(); }, [state.terms.filter]);
 
@@ -41,7 +43,7 @@ export default function TermsScreen({ state, setState, showToast }) {
     const { before, after } = applyAnswer(w, k, current, isKnown);
     setState({ ...state, terms: { ...state.terms, weights: w, known: k } });
     showToast(`${isKnown ? '✓' : '✗'} вес ${Math.round(before)} → ${Math.round(after)}`);
-    setTimeout(showNext, 300);
+    setTimeout(() => showNextRef.current(), 300);
   };
 
   const item = current >= 0 ? TERMS[current] : null;

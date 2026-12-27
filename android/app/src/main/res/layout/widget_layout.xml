@@ -46,7 +46,7 @@
             android:text="✓"
             android:textSize="14sp"
             android:textColor="#ffffff"
-            android:background="#2e7d32" />
+            android:background="@drawable/widget_btn_known" />
 
         <Button
             android:id="@+id/widget_unknown"
@@ -57,6 +57,6 @@
             android:text="✗"
             android:textSize="14sp"
             android:textColor="#ffffff"
-            android:background="#c62828" />
+            android:background="@drawable/widget_btn_unknown" />
     </LinearLayout>
 </LinearLayout>
